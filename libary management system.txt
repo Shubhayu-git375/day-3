@@ -1,0 +1,52 @@
+books = ["Atomic habit", "ikigai", "path er pachali"]
+issued = []
+
+while True:
+    print("\n===== LIBRARY MANAGEMENT SYSTEM =====")
+    print("1. View Available Books")
+    print("2. Issue Book")
+    print("3. Return Book")
+    print("4. View Issued Books")
+    print("5. Exit")
+
+    choice = int(input("Enter your choice: "))
+
+    if choice == 1:
+        print("\nAvailable Books:")
+        for book in books:
+            print(book)
+
+    elif choice == 2:
+        book = input("Enter book name: ")
+
+        if book in books:
+            books.remove(book)
+            issued.append(book)
+            print("Book Issued Successfully!")
+        else:
+            print("Book Not Available!")
+
+    elif choice == 3:
+        book = input("Enter book name: ")
+
+        if book in issued:
+            issued.remove(book)
+            books.append(book)
+            print("Book Returned Successfully!")
+        else:
+            print("This book was not issued!")
+
+    elif choice == 4:
+        print("\nIssued Books:")
+        if len(issued) == 0:
+            print("No books issued.")
+        else:
+            for book in issued:
+                print(book)
+
+    elif choice == 5:
+        print("Thank You!")
+        break
+
+    else:
+        print("Invalid Choice!")
