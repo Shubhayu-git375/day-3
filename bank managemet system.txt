@@ -1,0 +1,40 @@
+balance = 0
+
+while True:
+    print("\n----- BANK MANAGEMENT SYSTEM -----")
+    print("1. Create Account")
+    print("2. Deposit Money")
+    print("3. Withdraw Money")
+    print("4. Check Balance")
+    print("5. Exit")
+
+    choice = int(input("Enter your choice: "))
+
+    if choice == 1:
+        name = input("Enter your name: ")
+        balance = float(input("Enter opening balance: "))
+        print("Account Created Successfully!")
+
+    elif choice == 2:
+        amount = float(input("Enter deposit amount: "))
+        balance = balance + amount
+        print("Money Deposited!")
+
+    elif choice == 3:
+        amount = float(input("Enter withdraw amount: "))
+        if amount <= balance:
+            balance = balance - amount
+            print("Money Withdrawn!")
+        else:
+            print("Insufficient Balance!")
+
+    elif choice == 4:
+        print("Current Balance =", balance)
+
+    elif choice == 5:
+        print("Thank You for uning our system!")
+        break
+
+    else:
+        print("Invalid Choice!")
+        continue
